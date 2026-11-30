@@ -13,13 +13,14 @@
 
 from pathlib import Path
 
+from langchain_community.document_loaders import TextLoader
 # pip install langchain-unstructured（部分环境加载本地文件还需 python-magic-bin）
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_unstructured import UnstructuredLoader
 
 # 1. 加载文档得到 Document 列表
 document_path = Path(__file__).resolve().with_name("rag.txt")
-loader = UnstructuredLoader(document_path)
+loader = TextLoader(document_path,encoding="utf-8")
 documents = loader.load()
 
 # 2. 同一套分割参数：块 100 字符，重叠 30

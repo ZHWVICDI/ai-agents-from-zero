@@ -21,7 +21,7 @@ load_dotenv()
 
 # 1. 嵌入模型（与写入时一致，保证向量空间一致）；需在 .env 中配置 aliQwen-api
 embeddingsModel = DashScopeEmbeddings(
-    model="text-embedding-v3", dashscope_api_key=os.getenv("aliQwen-api")
+    model="qwen3.7-text-embedding-flash", dashscope_api_key=os.getenv("aliQwen-api")
 )
 
 # 2. 连接已有索引（与 RedisVectorStore.py 中 index_name、redis_url 一致）

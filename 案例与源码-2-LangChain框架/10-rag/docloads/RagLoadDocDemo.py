@@ -11,15 +11,19 @@
 """
 
 from pathlib import Path
+from langchain_community.document_loaders import Docx2txtLoader
 
 # pip install langchain_community unstructured[docx] python-docx
 from langchain_community.document_loaders import UnstructuredWordDocumentLoader
 
 document_path = Path(__file__).resolve().parent / "assets" / "alibaba-more.docx"
-docs = UnstructuredWordDocumentLoader(
-    file_path=document_path,
-    mode="single",  # single 整篇一个 Document；elements 按元素切分
-).load()
+
+loader = Docx2txtLoader(file_path=document_path)
+docs = loader.load()
+# docs = UnstructuredWordDocumentLoader(
+#     file_path=document_path,
+#     mode="single",  # single 整篇一个 Document；elements 按元素切分
+# ).load()
 
 print(docs)
 """

@@ -54,7 +54,7 @@ prompt = PromptTemplate(
 
 # 嵌入模型：用于文档与查询的向量化
 embeddings = DashScopeEmbeddings(
-    model="text-embedding-v3", dashscope_api_key=os.getenv("aliQwen-api")
+    model="qwen3.7-text-embedding-flash", dashscope_api_key=os.getenv("aliQwen-api")
 )
 
 # 1. 加载 docx（错误码文档）

@@ -12,13 +12,16 @@
 from pathlib import Path
 
 # pip install langchain_community unstructured[md]
-from langchain_community.document_loaders import UnstructuredMarkdownLoader
+from langchain_community.document_loaders import UnstructuredMarkdownLoader, TextLoader
 
 markdown_path = Path(__file__).resolve().parent / "assets" / "sample.md"
-docs = UnstructuredMarkdownLoader(
-    file_path=markdown_path,
-    mode="elements",  # single 整篇；elements 按元素切分
-).load()
+
+loader = TextLoader(file_path=markdown_path,encoding="utf-8")
+docs = loader.load()
+# docs = UnstructuredMarkdownLoader(
+#     file_path=markdown_path,
+#     mode="elements",  # single 整篇；elements 按元素切分
+# ).load()
 
 print(docs)
 """
